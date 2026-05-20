@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --bg: #16151a;
+      --bg-soft: #211f27;
+      --line: #322f3b;
+      --text: #efe9df;
+      --muted: #948c9e;
+      --brass: #e0a84e;
+      --brass-deep: #b9842f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 300px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { padding: 18px 18px 20px; }
+
+    .head {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 0 3px rgba(224,168,78,0.18);
+    }
+    .head h1 {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    .display {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    #chordName {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px; font-weight: 500; line-height: 1.1;
+      letter-spacing: 0.01em;
+      min-height: 44px;
+    }
+    #chordName .sup {
+      font-size: 22px; vertical-align: super; color: var(--brass);
+    }
+    #status {
+      font-size: 11.5px; color: var(--muted); margin-top: 6px;
+      min-height: 15px; letter-spacing: 0.02em;
+    }
+
+    .row { display: flex; gap: 8px; margin-bottom: 14px; }
+    #chordInput {
+      flex: 1; min-width: 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--text);
+      font-size: 15px;
+      padding: 0 12px; height: 44px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    #chordInput:focus { border-color: var(--brass-deep); }
+    #chordInput::placeholder { color: #6a6477; }
+
+    #playBtn {
+      flex: 0 0 auto;
+      width: 56px; height: 44px;
+      border: none; border-radius: 11px;
+      background: var(--brass);
+      color: #2a1d05;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.08s, background 0.15s;
+    }
+    #playBtn:hover { background: #ecb85f; }
+    #playBtn:active { transform: scale(0.95); }
+    #playBtn svg { width: 18px; height: 18px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--brass-deep); color: var(--text); }
+
+    .foot {
+      margin-top: 16px;
+      font-size: 10.5px; color: #5e586a;
+      text-align: center; letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="dot"></span>
+      <h1>Chord Player</h1>
+    </div>
+
+    <div class="display">
+      <div id="chordName">D♭<span class="sup">/E♭</span></div>
+      <div id="status">Press play to hear it.</div>
+    </div>
+
+    <div class="row">
+      <input id="chordInput" type="text" value="Db/Eb"
+             placeholder="Cmaj7, G7#9, Db/Eb…"
+             autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Chord name" />
+      <button id="playBtn" aria-label="Play chord" title="Play (Enter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip" data-c="Db/Eb">Db/Eb</button>
+      <button class="chip" data-c="Cmaj7">Cmaj7</button>
+      <button class="chip" data-c="Am7">Am7</button>
+      <button class="chip" data-c="G7">G7</button>
+      <button class="chip" data-c="Fm9">Fm9</button>
+      <button class="chip" data-c="C6/9">C6/9</button>
+    </div>
+
+    <div class="foot">Type a chord · Enter to play · works offline</div>
+  </div>
+
+  <script src="chords.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

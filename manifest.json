@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Chord Player",
+  "version": "1.0.0",
+  "description": "Type a chord name and hear it. Handles slash chords like Db/Eb. Works offline, no piano required.",
+  "action": {
+    "default_title": "Chord Player",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
